@@ -3,267 +3,480 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Engineer Portfolio</title>
+    <title>Akash | Software Engineer Portfolio</title>
     <!-- Tailwind CSS for utility classes -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism Effect Optimized */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            transform: translateZ(0);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Video Background Optimized */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .video-bg {
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            opacity: 0.12;
+            filter: grayscale(100%);
+            will-change: transform;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 20%, var(--bg-dark) 100%);
+        }
+
+        /* Skill Bar Animations */
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #a855f7);
+            width: 0;
+            transition: width 1.2s ease-out;
+            will-change: width;
+        }
+
+        /* Float Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .profile-img-container {
+            width: 260px;
+            height: 260px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: var(--primary);
+            animation: morph 10s ease-in-out infinite;
+            will-change: border-radius;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        #mobileMenu.active {
+            display: flex;
+        }
+        
+        .mobile-link {
+            padding: 1rem;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
 
     <!-- Background Video Layer -->
     <div class="video-container">
-        <video autoplay muted loop playsinline class="video-bg">
+        <video autoplay muted loop playsinline class="video-bg" preload="auto">
             <source src="akesh.mp4" type="video/mp4">
-            Your browser does not support the video tag.
         </video>
         <div class="video-overlay"></div>
     </div>
 
-    <!-- Wrap all interactive content in a wrapper for Z-index control -->
-    <div class="content-wrapper">
+    <!-- Wrapper -->
+    <div class="relative z-10">
         
         <!-- Navigation -->
-        <nav class="fixed top-0 w-full z-50 glass-card rounded-none border-t-0 border-x-0">
+        <nav class="fixed top-0 w-full z-50 glass-card rounded-none border-t-0 border-x-0 border-white/5">
             <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-                <div class="text-xl font-bold gradient-text uppercase tracking-tighter">Akash Portfolio</div>
-                <div class="hidden md:flex space-x-8 font-medium text-sm text-slate-300" id="navLinks">
+                <div class="text-xl font-bold gradient-text uppercase tracking-tighter">Akash</div>
+                <div class="hidden md:flex space-x-8 font-medium text-sm text-slate-300">
                     <a href="#home" class="nav-link">Home</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#skills" class="nav-link">Skills</a>
                     <a href="#projects" class="nav-link">Projects</a>
                     <a href="#contact" class="nav-link">Contact</a>
                 </div>
-                <button class="md:hidden text-2xl" id="menuBtn">
+                <button class="md:hidden text-2xl text-white p-2" id="menuBtn" aria-label="Open Menu">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </nav>
 
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="fixed inset-0 bg-slate-950/98 z-[60] hidden flex-col items-center justify-center font-bold">
+            <div class="flex flex-col items-center w-full text-2xl space-y-6">
+                <a href="#home" class="mobile-link">Home</a>
+                <a href="#about" class="mobile-link">About</a>
+                <a href="#skills" class="mobile-link">Skills</a>
+                <a href="#projects" class="mobile-link">Projects</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <button id="closeMenu" class="mt-8 text-indigo-400 p-4"><i class="fas fa-times fa-2x"></i></button>
+            </div>
+        </div>
+
         <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex items-center justify-center pt-24">
+        <section id="home" class="min-h-screen flex items-center justify-center pt-20">
             <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
-                <!-- Profile Image Container -->
-                <div class="relative group">
-                    <div class="profile-img-container overflow-hidden">
-                        <img src="profile.png" alt="Profile Image" class="w-full h-full object-cover bg-slate-800" onerror="this.src='https://ui-avatars.com/api/?name=Akash&background=6366f1&color=fff&size=512'">
+                <div class="relative">
+                    <div class="profile-img-container overflow-hidden border-4 border-white/10 shadow-2xl">
+                        <img src="profile.png" alt="Akash" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Akash&background=6366f1&color=fff&size=512'">
                     </div>
-                    <div class="absolute -z-10 -inset-4 bg-indigo-500/20 blur-2xl rounded-full"></div>
+                    <div class="absolute -z-10 -inset-4 bg-indigo-500/10 blur-3xl rounded-full"></div>
                 </div>
 
                 <div class="text-center md:text-left flex-1">
-                    <div class="mb-6 inline-block py-1 px-3 glass-card text-xs font-semibold text-indigo-400 uppercase">
-                        Software Engineer & C++ Specialist
+                    <div class="mb-4 inline-block py-1 px-3 glass-card text-[10px] font-bold text-indigo-400 uppercase tracking-[0.2em]">
+                        Turning Logic Into Reality
                     </div>
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
-                        Hi, I'm <span class="gradient-text tracking-tight">Akash</span><br>
-                        Building the Future
+                    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                        Hi, I'm <span class="gradient-text">Akash</span>
                     </h1>
+                    <!-- Updated Impactful Description -->
                     <p class="text-slate-300 text-lg md:text-xl mb-10 max-w-2xl leading-relaxed">
-                        A coding enthusiast specialized in C++, transitioning into the world of Java, 
-                        and winner of competitive hackathons.
+                        I am a <span class="text-white font-bold">Full-Stack Developer</span> and <span class="text-white font-bold">Problem Solver</span> passionate about building high-performance systems. Expert in <span class="text-indigo-400 font-semibold underline decoration-indigo-500/30">C++ Algorithms</span> and <span class="text-indigo-400 font-semibold underline decoration-indigo-500/30">Java Backend</span> development, I transform complex architectural challenges into clean, scalable, and efficient code.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                        <a href="https://github.com/akas23468" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-semibold transition shadow-lg shadow-indigo-500/20 text-center">
-                            <i class="fab fa-github mr-2"></i>GitHub
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="https://github.com/akas23468" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-bold transition-transform active:scale-95 shadow-lg shadow-indigo-500/20">
+                            <i class="fab fa-github mr-2"></i>View GitHub
                         </a>
-                        <a href="#contact" class="glass-card hover:bg-slate-800/60 px-8 py-3 rounded-full font-semibold transition text-center">
-                            Get In Touch
+                        <a href="#contact" class="glass-card hover:bg-white/5 px-8 py-3 rounded-xl font-bold transition-transform active:scale-95">
+                            Let's Collaborate
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <main>
-            <!-- About Section -->
-            <section id="about" class="max-w-6xl mx-auto">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div class="relative">
-                        <div class="w-full h-80 glass-card flex items-center justify-center animate-float">
-                            <i class="fas fa-trophy text-8xl text-yellow-500"></i>
-                        </div>
-                        <div class="absolute -bottom-6 -right-6 glass-card p-6 border-indigo-500/30">
-                            <h3 class="text-3xl font-bold text-indigo-400">5th Rank</h3>
-                            <p class="text-sm text-slate-400 uppercase tracking-widest">College Hackathon</p>
-                        </div>
+        <!-- About Section -->
+        <section id="about" class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="w-full h-80 glass-card flex flex-col items-center justify-center animate-float border-indigo-500/20">
+                        <i class="fas fa-rocket text-7xl text-indigo-500 mb-4"></i>
+                        <span class="text-xl font-bold">Performance Focused</span>
                     </div>
-                    <div>
-                        <h2 class="text-3xl font-bold mb-6">Major Milestones</h2>
-                        <p class="text-slate-300 mb-6 leading-relaxed">
-                            I thrive in fast-paced environments where logic meets creativity. My journey began with mastering the fundamentals of computer science, eventually leading me to rank 5th in our campus-wide hackathon.
-                        </p>
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
-                                <span>Competitive Programmer with deep interest in Data Structures (C++).</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
-                                <span>Top 5 Finisher in College Hackathon for innovative problem solving.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
-                                <span>Actively learning Java and Enterprise Application Architecture.</span>
-                            </li>
-                        </ul>
+                    <div class="absolute -bottom-4 -right-4 glass-card p-5 border-indigo-500/40 bg-indigo-950/80">
+                        <h3 class="text-3xl font-black text-indigo-400">#5</h3>
+                        <p class="text-[10px] text-slate-300 uppercase font-bold tracking-widest">Top Rank Coder</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Skills Section -->
-            <section id="skills" class="bg-slate-900/10">
-                <div class="max-w-4xl mx-auto text-center mb-16">
-                    <h2 class="text-3xl font-bold mb-4">Tech Stack</h2>
-                    <p class="text-slate-400">Continuous learning is my core philosophy. Here's where I currently stand.</p>
-                </div>
-                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
-                    <div class="glass-card p-8">
-                        <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
-                            <i class="fas fa-code text-indigo-500"></i> Core Languages
-                        </h3>
-                        <div class="space-y-6">
-                            <div>
-                                <div class="flex justify-between mb-2">
-                                    <span>C++ (Data Structures)</span>
-                                    <span class="text-indigo-400">90%</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">My <span class="text-indigo-400">Mission</span></h2>
+                    <p class="text-slate-400 mb-8 leading-relaxed text-lg">
+                        In an era of digital complexity, I believe in <span class="text-white font-semibold">Simplicity and Efficiency</span>. From winning hackathons to building enterprise-grade tools, my goal is to deliver software that doesn't just work, but excels in performance and user experience.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                                <i class="fas fa-brain"></i>
                             </div>
                             <div>
-                                <div class="flex justify-between mb-2">
-                                    <span>HTML5/CSS3</span>
-                                    <span class="text-indigo-400">85%</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-2">
-                                    <span>JavaScript</span>
-                                    <span class="text-indigo-400">75%</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" data-width="75%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-2">
-                                    <span>Java (Learning Progress)</span>
-                                    <span class="text-indigo-400">40%</span>
-                                </div>
-                                <div class="skill-bar"><div class="skill-progress" data-width="40%"></div></div>
+                                <h4 class="font-bold text-white">Algorithmic Mastery</h4>
+                                <p class="text-sm text-slate-400">Deep-diving into advanced DSA to solve real-world problems with minimal complexity.</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="glass-card p-8">
-                        <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
-                            <i class="fas fa-terminal text-indigo-500"></i> Professional Goals
-                        </h3>
-                        <div class="space-y-6">
-                            <div class="p-4 bg-slate-800/40 rounded-lg border border-slate-700">
-                                <h4 class="font-semibold text-indigo-300 mb-1">Deep Dive into Java</h4>
-                                <p class="text-sm text-slate-400">Currently exploring Spring Boot and Backend Microservices.</p>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                                <i class="fas fa-cubes"></i>
                             </div>
-                            <div class="p-4 bg-slate-800/40 rounded-lg border border-slate-700">
-                                <h4 class="font-semibold text-indigo-300 mb-1">Modern Web Development</h4>
-                                <p class="text-sm text-slate-400">Building responsive, accessible, and high-performance user interfaces.</p>
-                            </div>
-                            <div class="p-4 bg-slate-800/40 rounded-lg border border-slate-700">
-                                <h4 class="font-semibold text-indigo-300 mb-1">Open Source Contribution</h4>
-                                <p class="text-sm text-slate-400">Aiming to contribute to major repositories to enhance collaborative skills.</p>
+                            <div>
+                                <h4 class="font-bold text-white">Scalable Architecture</h4>
+                                <p class="text-sm text-slate-400">Designing systems that grow with your user base using modern Java frameworks.</p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Projects Section -->
-            <section id="projects" class="max-w-6xl mx-auto">
-                <div class="mb-16">
-                    <h2 class="text-3xl font-bold mb-4">Featured Work</h2>
-                    <p class="text-slate-400">A showcase of things I've built and the problems I've solved.</p>
+        <!-- Skills Section -->
+        <section id="skills" class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Technical <span class="text-indigo-400">Expertise</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Languages -->
+                <div class="glass-card p-8 hover:border-indigo-500/40 transition-colors">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-terminal text-indigo-400"></i> Programming
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2 text-xs font-bold uppercase tracking-tight">
+                                <span>C / C++ (DSA Focus)</span>
+                                <span class="text-indigo-400">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-xs font-bold uppercase tracking-tight">
+                                <span>Java (Full-Stack)</span>
+                                <span class="text-indigo-400">75%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="75%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-xs font-bold uppercase tracking-tight">
+                                <span>Python (Scripting)</span>
+                                <span class="text-indigo-400">40%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="40%"></div></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="glass-card overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
-                        <div class="h-48 bg-slate-800/30 flex items-center justify-center relative overflow-hidden">
-                           <i class="fas fa-laptop-code text-5xl text-slate-500 group-hover:scale-110 transition-transform"></i>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Modern Portfolio</h3>
-                            <p class="text-slate-400 text-sm mb-4">A high-performance portfolio built using HTML, Tailwind CSS, and pure JavaScript.</p>
-                        </div>
-                    </div>
 
-                    <div class="glass-card overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
-                        <div class="h-48 bg-slate-800/30 flex items-center justify-center relative overflow-hidden">
-                            <i class="fas fa-brain text-5xl text-slate-500 group-hover:scale-110 transition-transform"></i>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">DSA Toolkit (C++)</h3>
-                            <p class="text-slate-400 text-sm mb-4">A collection of optimized algorithms and data structures implemented in C++.</p>
-                        </div>
-                    </div>
+                <!-- Backend -->
+                <div class="glass-card p-8 hover:border-indigo-500/40 transition-colors">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-server text-indigo-400"></i> Backend & Data
+                    </h3>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <i class="fas fa-check-circle text-indigo-500"></i> Spring-Boot Framework
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <i class="fas fa-check-circle text-indigo-500"></i> RESTful API Design
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <i class="fas fa-check-circle text-indigo-500"></i> SQL / NoSQL Database
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <i class="fas fa-check-circle text-indigo-500"></i> Multithreading Logic
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <i class="fas fa-check-circle text-indigo-500"></i> Object Oriented Design
+                        </li>
+                    </ul>
+                </div>
 
-                    <div class="glass-card overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
-                        <div class="h-48 bg-slate-800/30 flex items-center justify-center relative overflow-hidden">
-                            <i class="fas fa-medal text-5xl text-slate-500 group-hover:scale-110 transition-transform"></i>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Hackathon Project</h3>
-                            <p class="text-slate-400 text-sm mb-4">The award-winning project that secured 5th rank in the college tech fest.</p>
+                <!-- Tools -->
+                <div class="glass-card p-8 hover:border-indigo-500/40 transition-colors">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-tools text-indigo-400"></i> Modern Workflow
+                    </h3>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-bold text-slate-300 border border-white/10">Git Version Control</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-bold text-slate-300 border border-white/10">Postman API</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-bold text-slate-300 border border-white/10">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-bold text-slate-300 border border-white/10">IntelliJ IDEA</span>
+                    </div>
+                    <div class="p-4 bg-indigo-500/5 rounded-xl border border-indigo-500/10">
+                        <p class="text-xs text-indigo-300 italic">"Committed to writing clean, maintainable, and bug-free code."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center">Engineered <span class="text-indigo-400">Solutions</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card overflow-hidden group hover:border-indigo-500/30 transition-all">
+                    <div class="h-44 bg-slate-800/50 flex items-center justify-center">
+                        <i class="fas fa-globe-americas text-5xl text-indigo-500/50 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold mb-2">Next-Gen Portfolio</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">A high-performance portfolio featuring GPU-accelerated visuals.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[9px] bg-indigo-500/20 px-2 py-1 rounded text-indigo-400 uppercase font-bold">Performance</span>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- Contact Section -->
-            <section id="contact" class="max-w-4xl mx-auto pb-24 text-center">
-                <div class="glass-card p-8 md:p-12">
-                    <h2 class="text-3xl font-bold mb-4">Let's Collaborate</h2>
-                    <p class="text-slate-400 mb-10">I'm currently looking for internships or open source opportunities. Feel free to reach out!</p>
-                    
-                    <div class="grid sm:grid-cols-2 gap-6 mb-12 text-left">
-                        <div class="flex items-center gap-4 p-4 glass-card border-slate-700/50">
-                            <div class="w-12 h-12 flex items-center justify-center bg-indigo-600/20 rounded-full text-indigo-400">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Email Me</p>
-                                <a href="mailto:aakashvishwas1278@gmail.com" class="text-sm hover:text-indigo-400 transition">aakashvishwas1278@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 p-4 glass-card border-slate-700/50">
-                            <div class="w-12 h-12 flex items-center justify-center bg-indigo-600/20 rounded-full text-indigo-400">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Call Me</p>
-                                <a href="tel:6306939325" class="text-sm hover:text-indigo-400 transition">+91 6306939325</a>
-                            </div>
+                <div class="glass-card overflow-hidden group hover:border-indigo-500/30 transition-all">
+                    <div class="h-44 bg-slate-800/50 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-5xl text-indigo-500/50 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold mb-2">Secure Library Hub</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Robust Java-based system for managing data with high concurrency.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[9px] bg-indigo-500/20 px-2 py-1 rounded text-indigo-400 uppercase font-bold">Security</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="flex justify-center gap-8 mb-12 text-3xl">
-                        <a href="https://github.com/akas23468" target="_blank" class="text-slate-400 hover:text-white transition" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/akash-vishwakarma-61686536a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-slate-400 hover:text-indigo-400 transition" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="mailto:aakashvishwas1278@gmail.com" class="text-slate-400 hover:text-red-400 transition" title="Email">
+                <div class="glass-card overflow-hidden group hover:border-indigo-500/30 transition-all">
+                    <div class="h-44 bg-slate-800/50 flex items-center justify-center">
+                        <i class="fas fa-tachometer-alt text-5xl text-indigo-500/50 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold mb-2">Algorithm Lab</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Collection of O(log n) search and sort optimizations in C++.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[9px] bg-indigo-500/20 px-2 py-1 rounded text-indigo-400 uppercase font-bold">Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="max-w-4xl mx-auto px-6 pb-24">
+            <div class="glass-card p-10 md:p-16 text-center border-indigo-500/20">
+                <h2 class="text-4xl font-bold mb-12">Start a <span class="text-indigo-400">Conversation</span></h2>
+                
+                <div class="grid sm:grid-cols-2 gap-6 mb-12">
+                    <a href="mailto:aakashvishwas1278@gmail.com" class="flex items-center gap-4 p-5 glass-card border-slate-700/50 hover:bg-indigo-500/5 transition-all text-left group">
+                        <div class="w-12 h-12 flex items-center justify-center bg-indigo-600/20 rounded-xl text-indigo-400 shrink-0 group-hover:scale-110 transition-transform">
                             <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                    
-                    <div class="text-sm text-slate-500 pt-8 border-t border-white/5">
-                        Designed & Built with <i class="fas fa-heart text-red-500 mx-1"></i> by Akash Vishwakarma
-                    </div>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-[9px] text-slate-500 uppercase font-black tracking-widest">Email</p>
+                            <p class="text-sm truncate">aakashvishwas1278@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="tel:6306939325" class="flex items-center gap-4 p-5 glass-card border-slate-700/50 hover:bg-emerald-500/5 transition-all text-left group">
+                        <div class="w-12 h-12 flex items-center justify-center bg-emerald-600/20 rounded-xl text-emerald-400 shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-slate-500 uppercase font-black tracking-widest">Phone</p>
+                            <p class="text-sm">+91 6306939325</p>
+                        </div>
+                    </a>
                 </div>
-            </section>
-        </main>
+
+                <div class="flex justify-center gap-10 mb-16 text-3xl">
+                    <a href="https://github.com/akas23468" target="_blank" class="text-slate-400 hover:text-white transition-all">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/akash-vishwakarma-61686536a" target="_blank" class="text-slate-400 hover:text-indigo-400 transition-all">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                
+                <p class="text-[10px] text-slate-600 font-bold uppercase tracking-[0.3em] pt-8 border-t border-white/5">
+                    Designed for Impact &copy; 2024
+                </p>
+            </div>
+        </section>
+
     </div>
 
-    <!-- Custom JS -->
-    <script src="script.js"></script>
+    <script>
+        // Menu functionality
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = (show) => {
+            mobileMenu.classList.toggle('active', show);
+            document.body.style.overflow = show ? 'hidden' : '';
+        };
+
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        closeMenu.addEventListener('click', () => toggleMenu(false));
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMenu(false));
+        });
+
+        // Intersection Observer for Skills
+        const skillItems = document.querySelectorAll('.skill-progress');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.getAttribute('data-width');
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        skillItems.forEach(item => skillObserver.observe(item));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
